@@ -31,10 +31,15 @@ PanelWindow {
   focusable: true
   visible: false
 
-  Settings {
-    id: settings
-    category: "todo_scratchpad"
+  Loader {
+    id: settingsLoader
+    active: false
+    sourceComponent: Settings {
+      id: settings
+      category: "todo_scratchpad"
+    }
   }
+
 
   ListModel { id: todoModel }
 
@@ -43,6 +48,9 @@ PanelWindow {
   }
 
   Component.onCompleted: {
+    settingsLoader.active = true
+
+    const settings = settingsLoader.item
     const arr = SettingsUtil.readJson(settings, "items", [])
     TodoStore.loadFromArray(todoModel, arr)
     inputRow.focusInput()
